@@ -56,7 +56,7 @@ export default function SignInPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-transparent selection:bg-primary/20 relative overflow-hidden">
-      
+
       {/* Left side - Form */}
       <div className="flex flex-col justify-center px-8 sm:px-12 lg:px-24 py-12 z-10 bg-white/80 backdrop-blur-xl border-r border-white/20">
         <div className="max-w-md w-full mx-auto">
@@ -76,9 +76,9 @@ export default function SignInPage() {
                 <FieldLabel className="text-slate-700 font-semibold mb-2">Email Address</FieldLabel>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                  <Input 
-                    type="email" 
-                    placeholder="john@example.com" 
+                  <Input
+                    type="email"
+                    placeholder="Enter your email address"
                     className="pl-11 py-6 border-slate-200 focus:border-primary focus:ring-primary/5 transition-all rounded-xl shadow-sm"
                     {...register("email")}
                   />
@@ -93,9 +93,9 @@ export default function SignInPage() {
                 </div>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                  <Input 
-                    type="password" 
-                    placeholder="••••••••" 
+                  <Input
+                    type="password"
+                    placeholder="*********"
                     className="pl-11 py-6 border-slate-200 focus:border-primary focus:ring-primary/5 transition-all rounded-xl shadow-sm"
                     {...register("password")}
                   />
@@ -104,8 +104,8 @@ export default function SignInPage() {
               </Field>
 
               <div className="flex items-center gap-2 py-2">
-                 <input type="checkbox" className="rounded border-slate-300 text-primary focus:ring-primary" {...register("rememberMe")} />
-                 <span className="text-sm text-slate-600">Remember me</span>
+                <input type="checkbox" className="rounded border-slate-300 text-primary focus:ring-primary" {...register("rememberMe")} />
+                <span className="text-sm text-slate-600">Remember me</span>
               </div>
             </FieldGroup>
 
@@ -116,10 +116,10 @@ export default function SignInPage() {
               </div>
             )}
 
-            <Button 
-                type="submit" 
-                className="w-full py-7 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-[1.01]"
-                disabled={isLoading}
+            <Button
+              type="submit"
+              className="w-full py-7 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-[1.01]"
+              disabled={isLoading}
             >
               {isLoading ? "Signing in..." : "Sign in"}
             </Button>
@@ -135,50 +135,50 @@ export default function SignInPage() {
       {/* Right side - Visual/Brand Panel */}
       <div className="hidden lg:flex flex-col justify-center p-8 bg-slate-900/10 backdrop-blur-md border-l border-white/10 relative overflow-hidden">
         {/* Decorative elements */}
-         <div className="absolute top-0 right-0 p-20 opacity-5 pointer-events-none">
-            <BrainCircuit className="w-96 h-96 text-primary" />
-         </div>
-         <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-0 p-20 opacity-5 pointer-events-none">
+          <BrainCircuit className="w-96 h-96 text-primary" />
+        </div>
+        <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
 
-         <div className="relative z-10 max-w-lg mx-auto">
-            <div className="aspect-[4/5] relative rounded-[40px] shadow-2xl overflow-hidden p-10 flex flex-col justify-between text-white border border-slate-800">
-                {/* Background Image with Overlay */}
-                <div 
-                  className="absolute inset-0 bg-cover bg-center z-0" 
-                  style={{ backgroundImage: 'url("/images/Study-date.jpg")' }}
-                />
-                <div className="absolute inset-0 bg-slate-900/60 z-10" />
+        <div className="relative z-10 max-w-lg mx-auto">
+          <div className="aspect-[4/5] relative rounded-[40px] shadow-2xl overflow-hidden p-10 flex flex-col justify-between text-white border border-slate-800">
+            {/* Background Image with Overlay */}
+            <div
+              className="absolute inset-0 bg-cover bg-center z-0"
+              style={{ backgroundImage: 'url("/images/Study-date.jpg")' }}
+            />
+            <div className="absolute inset-0 bg-slate-900/60 z-10" />
 
-                <div className="relative z-20">
-                   <BrainCircuit className="w-16 h-16 text-primary mb-8" />
-                   <h2 className="text-4xl font-extrabold mb-4 leading-tight">Welcome to <br/>MyBuddy</h2>
-                   <p className="text-slate-200 text-lg">Your AI-powered study companion that stays within your materials.</p>
-                </div>
-                
-                <div className="relative z-20 bg-slate-900/40 backdrop-blur-md border border-white/10 p-6 rounded-3xl">
-                     <div className="flex gap-1 mb-4">
-                        {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 text-primary fill-primary" />)}
-                     </div>
-                     <p className="text-sm italic text-slate-100 font-medium">"This app transformed how I study for my medical exams. The isolated buddies are a game changer."</p>
-                     <div className="mt-6 flex items-center gap-3">
-                        <div className="flex -space-x-2 mr-2">
-                           {['rody', 'goy', 'hss', 'doe'].map((name) => (
-                             <img 
-                               key={name}
-                               src={`/images/${name}.jpg`} 
-                               alt={name}
-                               className="h-8 w-8 rounded-full border-2 border-slate-900 object-cover"
-                             />
-                           ))}
-                        </div>
-                        <div>
-                            <p className="text-sm font-bold">Emma J.</p>
-                            <p className="text-[10px] text-slate-300 uppercase tracking-widest font-bold">Pre-med Student</p>
-                        </div>
-                     </div>
-                </div>
+            <div className="relative z-20">
+              <BrainCircuit className="w-16 h-16 text-primary mb-8" />
+              <h2 className="text-4xl font-extrabold mb-4 leading-tight">Welcome to <br />MyBuddy</h2>
+              <p className="text-slate-200 text-lg">Your AI-powered study companion that stays within your materials.</p>
             </div>
-         </div>
+
+            <div className="relative z-20 bg-slate-900/40 backdrop-blur-md border border-white/10 p-6 rounded-3xl">
+              <div className="flex gap-1 mb-4">
+                {[1, 2, 3, 4, 5].map(i => <Star key={i} className="w-4 h-4 text-primary fill-primary" />)}
+              </div>
+              <p className="text-sm italic text-slate-100 font-medium">"This app transformed how I study for my medical exams. The isolated buddies are a game changer."</p>
+              <div className="mt-6 flex items-center gap-3">
+                <div className="flex -space-x-2 mr-2">
+                  {['rody', 'goy', 'hss', 'doe'].map((name) => (
+                    <img
+                      key={name}
+                      src={`/images/${name}.jpg`}
+                      alt={name}
+                      className="h-8 w-8 rounded-full border-2 border-slate-900 object-cover"
+                    />
+                  ))}
+                </div>
+                <div>
+                  <p className="text-sm font-bold">Emma J.</p>
+                  <p className="text-[10px] text-slate-300 uppercase tracking-widest font-bold">Pre-med Student</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -57,7 +57,7 @@ export default function SignUpPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-transparent selection:bg-primary/20 relative overflow-hidden">
-      
+
       {/* Left side - Form */}
       <div className="flex flex-col justify-center px-8 sm:px-12 lg:px-24 py-12 z-10 bg-white/80 backdrop-blur-xl border-r border-white/20">
         <div className="max-w-md w-full mx-auto">
@@ -77,9 +77,9 @@ export default function SignUpPage() {
                 <FieldLabel className="text-slate-700 font-semibold mb-2">Full Name</FieldLabel>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                  <Input 
-                    type="text" 
-                    placeholder="John Doe" 
+                  <Input
+                    type="text"
+                    placeholder="Enter Your Name"
                     className="pl-11 py-6 border-slate-200 focus:border-primary focus:ring-primary/5 transition-all rounded-xl shadow-sm"
                     {...register("name")}
                   />
@@ -91,9 +91,9 @@ export default function SignUpPage() {
                 <FieldLabel className="text-slate-700 font-semibold mb-2">Email Address</FieldLabel>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                  <Input 
-                    type="email" 
-                    placeholder="john@example.com" 
+                  <Input
+                    type="email"
+                    placeholder="Enter your email address"
                     className="pl-11 py-6 border-slate-200 focus:border-primary focus:ring-primary/5 transition-all rounded-xl shadow-sm"
                     {...register("email")}
                   />
@@ -105,9 +105,9 @@ export default function SignUpPage() {
                 <FieldLabel className="text-slate-700 font-semibold mb-2">Password</FieldLabel>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                  <Input 
-                    type="password" 
-                    placeholder="••••••••" 
+                  <Input
+                    type="password"
+                    placeholder="Enter Your Password"
                     className="pl-11 py-6 border-slate-200 focus:border-primary focus:ring-primary/5 transition-all rounded-xl shadow-sm"
                     {...register("password")}
                   />
@@ -123,10 +123,10 @@ export default function SignUpPage() {
               </div>
             )}
 
-            <Button 
-                type="submit" 
-                className="w-full py-7 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-[1.01]"
-                disabled={isLoading}
+            <Button
+              type="submit"
+              className="w-full py-7 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 transition-all hover:scale-[1.01]"
+              disabled={isLoading}
             >
               {isLoading ? "Creating account..." : "Get Started"}
             </Button>
@@ -142,42 +142,42 @@ export default function SignUpPage() {
       {/* Right side - Visual/Brand Panel */}
       <div className="hidden lg:flex flex-col justify-center p-8 bg-slate-900/10 backdrop-blur-md border-l border-white/10 relative overflow-hidden">
         {/* Decorative elements */}
-         <div className="absolute top-0 right-0 p-20 opacity-5 pointer-events-none">
-            <BrainCircuit className="w-96 h-96 text-primary" />
-         </div>
-         <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute top-0 right-0 p-20 opacity-5 pointer-events-none">
+          <BrainCircuit className="w-96 h-96 text-primary" />
+        </div>
+        <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
 
-         <div className="relative z-10 max-w-lg mx-auto">
-            <div className="aspect-[4/5] relative rounded-[40px] shadow-2xl overflow-hidden p-10 flex flex-col justify-between text-white border border-slate-800">
-                {/* Background Image with Overlay */}
-                <div 
-                  className="absolute inset-0 bg-cover bg-center z-0" 
-                  style={{ backgroundImage: 'url("/images/Study-date.jpg")' }}
-                />
-                <div className="absolute inset-0 bg-slate-900/60 z-10" />
+        <div className="relative z-10 max-w-lg mx-auto">
+          <div className="aspect-[4/5] relative rounded-[40px] shadow-2xl overflow-hidden p-10 flex flex-col justify-between text-white border border-slate-800">
+            {/* Background Image with Overlay */}
+            <div
+              className="absolute inset-0 bg-cover bg-center z-0"
+              style={{ backgroundImage: 'url("/images/Study-date.jpg")' }}
+            />
+            <div className="absolute inset-0 bg-slate-900/60 z-10" />
 
-                <div className="relative z-20">
-                   <Sparkles className="w-16 h-16 text-primary mb-8" />
-                   <h2 className="text-4xl font-extrabold mb-4 leading-tight">Empower your <br/>Learning journey with MyBuddy</h2>
-                   <p className="text-slate-200 text-lg">Join a community of smarter students using grounded AI to ace their classes.</p>
-                </div>
-                
-                <div className="relative z-20 bg-slate-900/40 backdrop-blur-md border border-white/10 p-6 rounded-3xl">
-                     <div className="flex -space-x-3 mb-6">
-                        {['rody', 'goy', 'hss', 'doe'].map((name) => (
-                             <img 
-                               key={name}
-                               src={`/images/${name}.jpg`} 
-                               alt={name}
-                               className="h-10 w-10 rounded-full border-2 border-slate-900 object-cover bg-slate-800"
-                             />
-                        ))}
-                        <div className="h-10 w-10 rounded-full border-2 border-slate-900 bg-primary flex items-center justify-center text-[10px] font-bold text-white shadow-xl">+12k</div>
-                     </div>
-                     <p className="text-sm font-medium text-slate-100">"The quiz generation tool is literal magic. I've increased my GPA by 0.5 in just one semester."</p>
-                </div>
+            <div className="relative z-20">
+              <Sparkles className="w-16 h-16 text-primary mb-8" />
+              <h2 className="text-4xl font-extrabold mb-4 leading-tight">Empower your <br />Learning journey with MyBuddy</h2>
+              <p className="text-slate-200 text-lg">Join a community of smarter students using grounded AI to ace their classes.</p>
             </div>
-         </div>
+
+            <div className="relative z-20 bg-slate-900/40 backdrop-blur-md border border-white/10 p-6 rounded-3xl">
+              <div className="flex -space-x-3 mb-6">
+                {['rody', 'goy', 'hss', 'doe'].map((name) => (
+                  <img
+                    key={name}
+                    src={`/images/${name}.jpg`}
+                    alt={name}
+                    className="h-10 w-10 rounded-full border-2 border-slate-900 object-cover bg-slate-800"
+                  />
+                ))}
+                <div className="h-10 w-10 rounded-full border-2 border-slate-900 bg-primary flex items-center justify-center text-[10px] font-bold text-white shadow-xl">+12k</div>
+              </div>
+              <p className="text-sm font-medium text-slate-100">"The quiz generation tool is literal magic. I've increased my GPA by 0.5 in just one semester."</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
